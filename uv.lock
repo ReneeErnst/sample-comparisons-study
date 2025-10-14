@@ -361,6 +361,7 @@ dependencies = [
     { name = "pandas" },
     { name = "pingouin" },
     { name = "scikit-learn" },
+    { name = "scipy" },
 ]
 
 [package.metadata]
@@ -370,6 +371,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=2.3.3" },
     { name = "pingouin", specifier = ">=0.5.5" },
     { name = "scikit-learn", specifier = ">=1.7.2" },
+    { name = "scipy", specifier = ">=1.16.2" },
 ]
 
 [[package]]
