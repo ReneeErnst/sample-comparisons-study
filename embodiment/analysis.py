@@ -17,18 +17,12 @@ def pearsons_correlation_matrix(df_corrs: pd.DataFrame) -> pd.DataFrame:
         pd.DataFrame: A cleaned-up DataFrame containing correlation coefficients,
                       confidence intervals, p-values, degrees of freedom, and sample sizes.
     """
+    df_corr_matrix = pg.pairwise_corr(df_corrs, nan_policy="pairwise")
 
-    df_corr_matrix = pg.pairwise_corr(df_corrs)
-
-    # Calculate and add the 'df' (degrees of freedom) column
     df_corr_matrix["df"] = df_corr_matrix["n"] - 2
-
-    # Rename columns for clarity
     df_corr_matrix = df_corr_matrix.rename(
         columns={"n": "Sample Size", "p-unc": "p-value"}
     )
-
-    # Columns to keep
     final_columns = ["X", "Y", "r", "CI95%", "p-value", "df", "Sample Size"]
 
     return df_corr_matrix[final_columns]
