@@ -3,6 +3,7 @@ import numpy as np
 import pingouin as pg
 from scipy import stats
 from itertools import combinations
+import statsmodels.formula.api as smf
 
 
 def pearsons_correlation_matrix(df_corrs: pd.DataFrame) -> pd.DataFrame:
@@ -108,3 +109,26 @@ def compare_correlation_matrices(corr_df1: pd.DataFrame, corr_df2: pd.DataFrame)
     })
     
     return results_df.round(4)
+
+
+def run_moderation_analysis(df: pd.DataFrame, dv_col: str, iv_centered_col: str, moderator_coded_col: str):
+    """
+    Runs a moderation analysis using OLS regression.
+
+    Args:
+        df (pd.DataFrame): The prepared DataFrame (from prepare_moderation_data).
+        dv_col (str): The name of the dependent variable (DV) column.
+        iv_centered_col (str): The name of the mean-centered IV column.
+        moderator_coded_col (str): The name of the dummy-coded moderator column.
+
+    Returns:
+        statsmodels.regression.linear_model.RegressionResultsWrapper: 
+            The fitted model object.
+    """
+    # Construct the formula for the moderation model
+    formula = f"{dv_col} ~ {iv_centered_col} * {moderator_coded_col}"
+    
+    # Fit the Ordinary Least Squares (OLS) model
+    model = smf.ols(formula=formula, data=df, missing='drop').fit()
+    
+    return model
