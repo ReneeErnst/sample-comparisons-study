@@ -10,7 +10,7 @@ mypy:
 	mypy .
 
 check:
-	ruff .
+	ruff check .
 
 format:
 	ruff format .
